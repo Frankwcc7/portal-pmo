@@ -687,6 +687,13 @@ try {
   console.error('[Portal PMO] Mensaje de respaldo de los dashboards:', error);
 }
 
+// ─── Enlaces pendientes ────────────────────────────────────────────────────
+try {
+    document.querySelectorAll('[data-enlace-pendiente]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+} catch (error) {
+  console.error('[Portal PMO] Enlaces pendientes:', error);
+}
+
 // ─── Proyectos destacados ──────────────────────────────────────────────────
 try {
     // Proyectos destacados: al hacer clic, la foto se amplía igual que en Noticias.
