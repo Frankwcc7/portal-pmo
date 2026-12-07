@@ -714,35 +714,39 @@ try {
 
 // ─── Dashboard de proyectos ────────────────────────────────────────────────
 try {
-    // El dashboard de Vercel informa su alto por postMessage; mientras tanto se usa un alto estimado.
+    // El dashboard de Vercel informa su alto por postMessage. Al hacerse visible se le da un alto bajo
+    // y se mueve 1 px el ancho para que vuelva a medir su contenido real; si no responde, se usa un alto estimado.
     (function () {
       const frame = document.getElementById('projectsFrame');
       if (!frame) return;
       const ORIGEN = 'https://pmo-dashboard-henna.vercel.app';
-      let altoInformado = 0;
       const altoEstimado = w => (w >= 1000 ? 2100 : w >= 700 ? 2700 : 3600);
+      let altoInformado = 0;
       let anchoPrevio = 0;
-      // Cuando la sección pasa de oculta a visible, se mueve 1 px el ancho para que el dashboard vuelva a informar su alto.
-      const despertar = () => {
+      let esperando = 0;
+      const medir = () => {
+        const w = frame.clientWidth;
+        if (!w) return;
+        clearTimeout(esperando);
+        frame.style.height = '800px';
         frame.style.width = 'calc(100% - 1px)';
         setTimeout(() => { frame.style.width = ''; }, 120);
+        esperando = setTimeout(() => { frame.style.height = (altoInformado || altoEstimado(frame.clientWidth)) + 'px'; }, 2500);
       };
-      const ajustar = () => {
+      new ResizeObserver(() => {
         const w = frame.clientWidth;
         if (!w) { anchoPrevio = 0; return; }
-        if (!anchoPrevio) setTimeout(despertar, 60);
-        anchoPrevio = w;
-        frame.style.height = (altoInformado || altoEstimado(w)) + 'px';
-      };
-      new ResizeObserver(ajustar).observe(frame);
-      window.addEventListener('resize', ajustar);
-      frame.addEventListener('load', () => setTimeout(despertar, 800));
+        if (!anchoPrevio || Math.abs(w - anchoPrevio) > 40) { anchoPrevio = w; medir(); }
+      }).observe(frame);
+      frame.addEventListener('load', () => setTimeout(medir, 600));
       window.addEventListener('message', e => {
-        if (e.origin !== ORIGEN || e.source !== frame.contentWindow) return;
-        const h = Number(e.data && (e.data.height || e.data.frameHeight));
-        if (h > 300 && frame.clientWidth) { altoInformado = Math.ceil(h); ajustar(); }
+        if (e.origin !== ORIGEN || e.source !== frame.contentWindow || !frame.clientWidth) return;
+        const h = Math.ceil(Number(e.data && (e.data.height || e.data.frameHeight)));
+        if (!(h > 300) || h === altoInformado) return;
+        altoInformado = h;
+        clearTimeout(esperando);
+        frame.style.height = h + 'px';
       });
-      ajustar();
     })()
 } catch (error) {
   console.error('[Portal PMO] Dashboard de proyectos:', error);
