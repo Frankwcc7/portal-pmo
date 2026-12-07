@@ -26,11 +26,11 @@
   <link rel="dns-prefetch" href="https://wabi-south-central-us-api.analysis.windows.net">
   <link rel="preload" href="assets/fonts/bariol-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/bariol-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=202612021244">
+  <link rel="stylesheet" href="css/estilos.css?v=202612071700">
   <!-- Acceso temporal de revisión: borrar estas 3 líneas cuando se apruebe el portal -->
   <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="css/acceso.css?v=202612021244">
-  <script src="js/acceso.js?v=202612021244"></script>
+  <link rel="stylesheet" href="css/acceso.css?v=202612071700">
+  <script src="js/acceso.js?v=202612071700"></script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -201,34 +201,16 @@
           <h1 id="projectsTitle">Proyectos</h1>
           <p>Consulta el portafolio de proyectos y sus principales indicadores de gestión.</p>
         </div>
-        <section class="projects-dashboard" aria-label="Dashboard de proyectos">
-          <div class="powerbi-frame">
-            <iframe
-              title="MODELO 01 - Dashboard de proyectos ELECTROPERU"
-              data-preload-src="https://app.powerbi.com/view?r=eyJrIjoiZjhmNjhkNDItZjlhNC00ZjM2LWFhMWYtZjdmMmY5OTBiZDM1IiwidCI6ImY5MzRlNWY3LTAwODgtNGJlZS1hN2RlLWI5ZWNjNWY2OTQxZCIsImMiOjR9"
-              data-preload-page="proyectos"
-              allowfullscreen="true">
-            </iframe>
+        <div class="bim-embed">
+          <div class="bim-embed-bar">
+            <span><span class="bim-dot" aria-hidden="true"></span>Dashboard de portafolios y proyectos</span>
+            <a href="https://pmo-dashboard-henna.vercel.app/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
           </div>
-        </section>
-        <section class="project-gallery" aria-labelledby="projectGalleryTitle">
-          <div class="project-gallery-heading">
-            <div><span class="section-kicker">Proyectos que transforman</span><h2 id="projectGalleryTitle">Proyectos destacados</h2><p>Imágenes de los proyectos más relevantes de ELECTROPERU.</p></div>
-            <div class="project-gallery-controls" aria-label="Navegar fotografías de proyectos"><button class="project-gallery-arrow" type="button" data-project-prev aria-label="Fotografías anteriores">‹</button><button class="project-gallery-arrow" type="button" data-project-next aria-label="Fotografías siguientes">›</button></div>
+          <div class="bim-frame">
+            <p class="bim-loading">Cargando dashboard de proyectos…</p>
+            <iframe id="projectsFrame" title="Dashboard de portafolios y proyectos de ELECTROPERU" data-preload-src="https://pmo-dashboard-henna.vercel.app/?embed=1" data-preload-page="proyectos" scrolling="no" allowfullscreen></iframe>
           </div>
-          <div class="project-gallery-viewport"><div class="project-gallery-track" data-project-track>
-            <article class="project-photo-card"><button class="project-photo" type="button" aria-label="Ampliar foto: Intervenciones Prioritarias en las Centrales Hidroeléctricas Santiago Antúnez de Mayolo y Restitución"><img src="assets/img/proyectos/intervenciones-prioritarias-centrales-sam-y-restitucion.webp" data-full="assets/img/proyectos/intervenciones-prioritarias-centrales-sam-y-restitucion-full.webp" alt="Intervenciones Prioritarias en las Centrales Hidroeléctricas Santiago Antúnez de Mayolo y Restitución" width="1000" height="604" loading="lazy" decoding="async"><span class="news-zoom-hint" aria-hidden="true">Ampliar imagen</span></button><div class="project-photo-info"><h3>Intervenciones Prioritarias en las Centrales Hidroeléctricas Santiago Antúnez de Mayolo y Restitución</h3></div></article>
-            <article class="project-photo-card"><button class="project-photo" type="button" aria-label="Ampliar foto: Implementación del sistema de almacenamiento de energía en baterías (BESS) para RPF en ELECTROPERU"><img src="assets/img/proyectos/implementacion-del-sistema-de-almacenamiento-de-energia-en-b.webp" data-full="assets/img/proyectos/implementacion-del-sistema-de-almacenamiento-de-energia-en-b-full.webp" alt="Implementación del sistema de almacenamiento de energía en baterías (BESS) para RPF en ELECTROPERU" loading="lazy" decoding="async"><span class="news-zoom-hint" aria-hidden="true">Ampliar imagen</span></button><div class="project-photo-info"><h3>Implementación del sistema de almacenamiento de energía en baterías (BESS) para RPF en ELECTROPERU</h3></div></article>
-            <article class="project-photo-card"><button class="project-photo" type="button" aria-label="Ampliar foto: Rehabilitación de los Alivios 1, 2 y 3 de la Presa Tablachaca"><img src="assets/img/proyectos/rehabilitacion-de-los-alivios-1-2-y-3-de-la-presa-tablachaca.webp" data-full="assets/img/proyectos/rehabilitacion-de-los-alivios-1-2-y-3-de-la-presa-tablachaca-full.webp" alt="Rehabilitación de los Alivios 1, 2 y 3 de la Presa Tablachaca" loading="lazy" decoding="async"><span class="news-zoom-hint" aria-hidden="true">Ampliar imagen</span></button><div class="project-photo-info"><h3>Rehabilitación de los Alivios 1, 2 y 3 de la Presa Tablachaca</h3></div></article>
-            <article class="project-photo-card"><button class="project-photo" type="button" aria-label="Ampliar foto: Construcción de Relleno Sanitario para residuos genéricos no peligrosos en Quichuas"><img src="assets/img/proyectos/construccion-de-relleno-sanitario-para-residuos-genericos-no.webp" data-full="assets/img/proyectos/construccion-de-relleno-sanitario-para-residuos-genericos-no-full.webp" alt="Construcción de Relleno Sanitario para residuos genéricos no peligrosos en Quichuas" loading="lazy" decoding="async"><span class="news-zoom-hint" aria-hidden="true">Ampliar imagen</span></button><div class="project-photo-info"><h3>Construcción de Relleno Sanitario para residuos genéricos no peligrosos en Quichuas</h3></div></article>
-            <article class="project-photo-card"><button class="project-photo" type="button" aria-label="Ampliar foto: Recuperación del campamento Quichuas de la Presa Tablachaca"><img src="assets/img/proyectos/recuperacion-del-campamento-quichuas-de-la-presa-tablachaca.webp" data-full="assets/img/proyectos/recuperacion-del-campamento-quichuas-de-la-presa-tablachaca-full.webp" alt="Recuperación del campamento Quichuas de la Presa Tablachaca" loading="lazy" decoding="async"><span class="news-zoom-hint" aria-hidden="true">Ampliar imagen</span></button><div class="project-photo-info"><h3>Recuperación del campamento Quichuas de la Presa Tablachaca</h3></div></article>
-            <article class="project-photo-card"><button class="project-photo" type="button" aria-label="Ampliar foto: Creación del afianzamiento hídrico - Laguna Llacsa"><img src="assets/img/proyectos/creacion-del-afianzamiento-hidrico-laguna-llacsa.webp" data-full="assets/img/proyectos/creacion-del-afianzamiento-hidrico-laguna-llacsa-full.webp" alt="Creación del afianzamiento hídrico - Laguna Llacsa" loading="lazy" decoding="async"><span class="news-zoom-hint" aria-hidden="true">Ampliar imagen</span></button><div class="project-photo-info"><h3>Creación del afianzamiento hídrico - Laguna Llacsa</h3></div></article>
-            <article class="project-photo-card"><button class="project-photo" type="button" aria-label="Ampliar foto: Creación del afianzamiento hídrico - Laguna Paucará"><img src="assets/img/proyectos/creacion-del-afianzamiento-hidrico-laguna-paucara.webp" data-full="assets/img/proyectos/creacion-del-afianzamiento-hidrico-laguna-paucara-full.webp" alt="Creación del afianzamiento hídrico - Laguna Paucará" loading="lazy" decoding="async"><span class="news-zoom-hint" aria-hidden="true">Ampliar imagen</span></button><div class="project-photo-info"><h3>Creación del afianzamiento hídrico - Laguna Paucará</h3></div></article>
-            <article class="project-photo-card"><button class="project-photo" type="button" aria-label="Ampliar foto: Mantenimiento del túnel de aducción"><img src="assets/img/proyectos/mantenimiento-del-tunel-de-aduccion.webp" data-full="assets/img/proyectos/mantenimiento-del-tunel-de-aduccion-full.webp" alt="Mantenimiento del túnel de aducción" loading="lazy" decoding="async"><span class="news-zoom-hint" aria-hidden="true">Ampliar imagen</span></button><div class="project-photo-info"><h3>Mantenimiento del túnel de aducción</h3></div></article>
-            <article class="project-photo-card"><button class="project-photo" type="button" aria-label="Ampliar foto: Implementación BIM"><img src="assets/img/proyectos/implementacion-bim.webp" data-full="assets/img/proyectos/implementacion-bim-full.webp" alt="Implementación BIM" loading="lazy" decoding="async"><span class="news-zoom-hint" aria-hidden="true">Ampliar imagen</span></button><div class="project-photo-info"><h3>Implementación BIM</h3></div></article>
-          </div></div>
-          <div class="project-gallery-footer"><div class="news-dots" data-project-dots role="group" aria-label="Seleccionar proyectos"></div><span class="news-count" data-project-count aria-live="polite"></span></div>
-        </section>
+        </div>
       </div>
     </section>
 
@@ -705,11 +687,6 @@
 
 
 <button class="back-to-top" id="backToTop" type="button" aria-label="Volver al inicio" title="Volver al inicio">↑</button>
-<dialog class="news-lightbox" id="projectLightbox" aria-label="Foto de proyecto ampliada">
-  <button type="button" class="news-lightbox-close" id="projectLightboxClose" aria-label="Cerrar imagen ampliada">×</button>
-  <img id="projectLightboxImage" alt="">
-  <p id="projectLightboxCaption"></p>
-</dialog>
-  <script src="js/app.js?v=202612021244"></script>
+  <script src="js/app.js?v=202612071700"></script>
 </body>
 </html>

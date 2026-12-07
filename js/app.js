@@ -481,51 +481,6 @@ try {
   console.error('[Portal PMO] Línea de tiempo:', error);
 }
 
-// ─── Carrusel de proyectos destacados ──────────────────────────────────────
-try {
-    (() => {
-      const section = document.querySelector('#projectsView .project-gallery');
-      if (!section) return;
-      const track = section.querySelector('[data-project-track]');
-      const prev = section.querySelector('[data-project-prev]');
-      const next = section.querySelector('[data-project-next]');
-      const count = section.querySelector('[data-project-count]');
-      const dots = section.querySelector('[data-project-dots]');
-      const cards = Array.from(track.children);
-      let index = 0;
-      const visible = () => window.matchMedia('(max-width: 600px)').matches ? 1 : window.matchMedia('(max-width: 900px)').matches ? 2 : 3;
-      const pages = () => Math.max(1, cards.length - visible() + 1);
-      const renderDots = () => {
-        dots.replaceChildren();
-        for (let i = 0; i < pages(); i++) {
-          const dot = document.createElement('button');
-          dot.type = 'button'; dot.className = 'news-dot';
-          dot.setAttribute('aria-label', `Mostrar proyectos ${i + 1} a ${Math.min(i + visible(), cards.length)}`);
-          dot.addEventListener('click', () => { index = i; update(); });
-          dots.appendChild(dot);
-        }
-      };
-      const update = () => {
-        if (dots.children.length !== pages()) renderDots();
-        index = Math.min(Math.max(index, 0), pages() - 1);
-        const gap = parseFloat(getComputedStyle(track).gap) || 0;
-        const width = cards[0]?.getBoundingClientRect().width || 0;
-        track.style.transform = `translateX(-${index * (width + gap)}px)`;
-        prev.disabled = index === 0;
-        next.disabled = index >= pages() - 1;
-        [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
-        count.textContent = `${index + 1}–${Math.min(index + visible(), cards.length)} de ${cards.length}`;
-      };
-      prev.addEventListener('click', () => { index -= 1; update(); });
-      next.addEventListener('click', () => { index += 1; update(); });
-      window.addEventListener('resize', update);
-      if ('ResizeObserver' in window) new ResizeObserver(update).observe(section);
-      update();
-    })()
-} catch (error) {
-  console.error('[Portal PMO] Carrusel de proyectos destacados:', error);
-}
-
 // ─── Organigrama: conectores ───────────────────────────────────────────────
 try {
     (() => {
@@ -676,7 +631,7 @@ try {
           frame.addEventListener('load', () => aviso.remove(), { once: true });
         }, ESPERA_MS);
       };
-      const frames = document.querySelectorAll('.pbi-frame iframe, .powerbi-frame iframe, #bimFrame');
+      const frames = document.querySelectorAll('.pbi-frame iframe, .powerbi-frame iframe, #bimFrame, #projectsFrame');
       frames.forEach(frame => {
         if (frame.getAttribute('src')) vigilar(frame);
         else new MutationObserver((_, obs) => { if (frame.getAttribute('src')) { obs.disconnect(); vigilar(frame); } })
@@ -692,27 +647,6 @@ try {
     document.querySelectorAll('[data-enlace-pendiente]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 } catch (error) {
   console.error('[Portal PMO] Enlaces pendientes:', error);
-}
-
-// ─── Proyectos destacados ──────────────────────────────────────────────────
-try {
-    // Proyectos destacados: al hacer clic, la foto se amplía igual que en Noticias.
-    (function () {
-      const dialog = document.getElementById('projectLightbox');
-      const img = document.getElementById('projectLightboxImage');
-      const caption = document.getElementById('projectLightboxCaption');
-      document.querySelectorAll('#projectsView .project-photo').forEach(btn => btn.addEventListener('click', () => {
-        const thumb = btn.querySelector('img');
-        img.src = thumb.dataset.full || thumb.src;
-        img.alt = thumb.alt;
-        caption.textContent = thumb.alt;
-        dialog.showModal();
-      }));
-      document.getElementById('projectLightboxClose').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-    })()
-} catch (error) {
-  console.error('[Portal PMO] Proyectos destacados:', error);
 }
 
 // ─── Logo del encabezado y del pie ─────────────────────────────────────────
@@ -776,4 +710,31 @@ try {
     })()
 } catch (error) {
   console.error('[Portal PMO] Dashboard BIM:', error);
+}
+
+// ─── Dashboard de proyectos ────────────────────────────────────────────────
+try {
+    // El dashboard de Vercel informa su alto por postMessage; mientras tanto se usa un alto estimado.
+    (function () {
+      const frame = document.getElementById('projectsFrame');
+      if (!frame) return;
+      const ORIGEN = 'https://pmo-dashboard-henna.vercel.app';
+      let altoInformado = 0;
+      const altoEstimado = w => (w >= 1000 ? 2100 : w >= 700 ? 2700 : 3600);
+      const ajustar = () => {
+        const w = frame.clientWidth;
+        if (!w) return;
+        frame.style.height = (altoInformado || altoEstimado(w)) + 'px';
+      };
+      new ResizeObserver(ajustar).observe(frame);
+      window.addEventListener('resize', ajustar);
+      window.addEventListener('message', e => {
+        if (e.origin !== ORIGEN || e.source !== frame.contentWindow) return;
+        const h = Number(e.data && (e.data.height || e.data.frameHeight));
+        if (h > 300 && frame.clientWidth) { altoInformado = Math.ceil(h); ajustar(); }
+      });
+      ajustar();
+    })()
+} catch (error) {
+  console.error('[Portal PMO] Dashboard de proyectos:', error);
 }
