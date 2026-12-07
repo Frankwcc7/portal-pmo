@@ -721,13 +721,22 @@ try {
       const ORIGEN = 'https://pmo-dashboard-henna.vercel.app';
       let altoInformado = 0;
       const altoEstimado = w => (w >= 1000 ? 2100 : w >= 700 ? 2700 : 3600);
+      let anchoPrevio = 0;
+      // Cuando la sección pasa de oculta a visible, se mueve 1 px el ancho para que el dashboard vuelva a informar su alto.
+      const despertar = () => {
+        frame.style.width = 'calc(100% - 1px)';
+        setTimeout(() => { frame.style.width = ''; }, 120);
+      };
       const ajustar = () => {
         const w = frame.clientWidth;
-        if (!w) return;
+        if (!w) { anchoPrevio = 0; return; }
+        if (!anchoPrevio) setTimeout(despertar, 60);
+        anchoPrevio = w;
         frame.style.height = (altoInformado || altoEstimado(w)) + 'px';
       };
       new ResizeObserver(ajustar).observe(frame);
       window.addEventListener('resize', ajustar);
+      frame.addEventListener('load', () => setTimeout(despertar, 800));
       window.addEventListener('message', e => {
         if (e.origin !== ORIGEN || e.source !== frame.contentWindow) return;
         const h = Number(e.data && (e.data.height || e.data.frameHeight));
