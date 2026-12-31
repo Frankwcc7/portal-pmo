@@ -3673,6 +3673,21 @@ body { background: #F4F8FB; }
   /* los KPI son solo de lectura: evita zoom, desplazamiento y clics dentro del informe */
 }
 
+/* Tapa la etiqueta "Iniciativas" de la tercera tarjeta del informe. Medidas en cqw: escalan con el recuadro. */
+.pbi-etiqueta-ideas {
+  position: absolute;
+  z-index: 1;
+  left: 42.4cqw;
+  top: 7.3cqw;
+  width: 15cqw;
+  height: 2.3cqw;
+  padding-left: .3cqw;
+  background: #fff;
+  color: #808080;
+  font: 400 1.32cqw/2.3cqw Arial, Helvetica, sans-serif;
+  pointer-events: none;
+}
+
 .pbi-skeleton {
   position: absolute;
   inset: 0;
@@ -3887,31 +3902,16 @@ body { background: #F4F8FB; }
 
 .news-image-button .news-zoom-hint { z-index: 2; }
 
-.video-grid {
-  display: grid;
-  margin-top: 22px;
-}
+/* Videos del Inicio: usan el mismo carrusel que Noticias */
+.video-slide .news-slide-copy { min-height: 0; }
 
-.video-card {
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 10px 26px rgba(0,55,105,.07);
-}
-
-.video-card h2 {
-  margin: 0;
-  color: var(--blue);
-  line-height: 1.35;
-}
-
-.video-thumb, .video-card iframe {
+.video-thumb, .video-slide iframe {
   position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
+  border-radius: 14px;
   padding: 0;
   background: #0B2740;
 }
@@ -3929,6 +3929,8 @@ body { background: #F4F8FB; }
 }
 
 .video-thumb:hover img { transform: scale(1.04); }
+
+.video-thumb:focus-visible { outline: 3px solid #59B8E0; outline-offset: 2px; }
 
 .video-play {
   position: absolute;
@@ -3957,15 +3959,6 @@ body { background: #F4F8FB; }
   transform: translate(-50%,-50%) scale(1.06);
 }
 
-@media (max-width: 760px) {
-  .video-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .video-card h2 {
-    font-size: 16px;
-  }
-}
 
 #projectsView .project-photo {
   height: 230px;
@@ -3995,30 +3988,6 @@ body { background: #F4F8FB; }
   justify-content: center;
   gap: 12px;
   padding-top: 16px;
-}
-
-/* Videos: 3 por fila y títulos centrados */
-.video-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.video-card h2 {
-  text-align: center;
-  font-size: 15.5px;
-  padding: 13px 14px 15px;
-}
-
-@media (max-width: 1050px) {
-  .video-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .video-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 #projectsView .project-photo {

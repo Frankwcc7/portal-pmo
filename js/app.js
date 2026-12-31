@@ -110,19 +110,18 @@ try {
     ];
 
     // Navegación: cada sección tiene su dirección (#inicio, #gestion-pmo, #portafolios, #proyectos,
-    // #gestion-bim, #videos). Así se puede compartir el enlace de una sección y funcionan
+    // #gestion-bim). Así se puede compartir el enlace de una sección y funcionan
     // los botones Atrás/Adelante del navegador.
     const views = {
       inicio: homeView,
       'gestion-pmo': document.getElementById('managementView'),
       portafolios: portfoliosView,
       proyectos: document.getElementById('projectsView'),
-      'gestion-bim': document.getElementById('bimView'),
-      videos: document.getElementById('videosView')
+      'gestion-bim': document.getElementById('bimView')
     };
     const SECTION_TITLES = {
       inicio: 'Inicio', 'gestion-pmo': 'Gestión PMO', portafolios: 'Portafolios',
-      proyectos: 'Proyectos', 'gestion-bim': 'Gestión BIM', videos: 'Videos'
+      proyectos: 'Proyectos', 'gestion-bim': 'Gestión BIM'
     };
     const baseTitle = document.title;
     const pageFromHash = () => {
@@ -238,8 +237,7 @@ try {
       document.getElementById('portfoliosView'),
       document.getElementById('projectsView'),
       document.getElementById('managementView'),
-      document.getElementById('bimView'),
-      document.getElementById('videosView')
+      document.getElementById('bimView')
     ].filter(Boolean);
     const animatePage = () => {
       const visiblePage = pageContainers.find(page => !page.hidden);
@@ -572,16 +570,92 @@ try {
 
 // ─── Videos ────────────────────────────────────────────────────────────────
 try {
-    // Videos: se carga el reproductor de YouTube solo al hacer clic (la página abre más rápido).
-    document.querySelectorAll('.video-thumb').forEach(btn => btn.addEventListener('click', () => {
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.video}?autoplay=1&rel=0&start=${btn.dataset.start || 0}`;
-      f.title = btn.getAttribute('aria-label').replace('Reproducir: ', '');
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.allowFullscreen = true;
-      btn.replaceWith(f);
-    }))
+    // Carrusel de videos del Inicio, igual al de noticias. El reproductor de YouTube se carga
+    // solo al hacer clic; mientras un video está abierto, el carrusel no avanza solo.
+    (() => {
+      const section = document.getElementById('videos');
+      if (!section) return;
+      const track = document.getElementById('videosTrack');
+      const slides = [...track.querySelectorAll('.video-slide')];
+      const dots = document.getElementById('videosDots');
+      const count = document.getElementById('videosCount');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let activeIndex = 0;
+      let timer = null;
+      let pointerInside = false;
+      let focusInside = false;
+      let playing = null; // { frame, button }
+      const visibleCount = () => window.matchMedia('(max-width: 760px)').matches ? 1 : (window.matchMedia('(max-width: 1050px)').matches ? 2 : 3);
+      const pageCount = () => Math.max(1, slides.length - visibleCount() + 1);
+
+      function syncAutoplay() {
+        window.clearInterval(timer);
+        if (!reducedMotion && !pointerInside && !focusInside && !playing && !document.hidden) {
+          timer = window.setInterval(() => show(activeIndex + 1), 6000);
+        }
+      }
+      // Cierra el reproductor y vuelve a mostrar la portada del video.
+      function stopVideo() {
+        if (!playing) return;
+        playing.frame.replaceWith(playing.button);
+        playing = null;
+      }
+      function renderDots() {
+        dots.replaceChildren();
+        for (let i = 0; i < pageCount(); i++) {
+          const dot = document.createElement('button');
+          const last = Math.min(i + visibleCount(), slides.length);
+          dot.type = 'button'; dot.className = 'news-dot';
+          dot.setAttribute('aria-label', last > i + 1 ? `Mostrar videos ${i + 1} a ${last}` : `Mostrar video ${i + 1}`);
+          dot.addEventListener('click', () => show(i));
+          dots.appendChild(dot);
+        }
+      }
+      function show(index) {
+        const pages = pageCount();
+        activeIndex = ((index % pages) + pages) % pages;
+        const last = Math.min(activeIndex + visibleCount(), slides.length);
+        const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        const step = slides[0].getBoundingClientRect().width + gap;
+        track.style.transform = `translateX(-${activeIndex * step}px)`;
+        slides.forEach((slide, i) => {
+          slide.inert = i < activeIndex || i >= last;
+          if (slide.inert && playing && slide.contains(playing.frame)) stopVideo();
+        });
+        [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === activeIndex)));
+        count.textContent = last > activeIndex + 1 ? `${activeIndex + 1}–${last} de ${slides.length}` : `${last} de ${slides.length}`;
+        syncAutoplay();
+      }
+      track.addEventListener('click', event => {
+        const button = event.target.closest('.video-thumb');
+        if (!button) return;
+        stopVideo();
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1&rel=0&start=${button.dataset.start || 0}`;
+        frame.title = button.getAttribute('aria-label').replace('Reproducir: ', '');
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allowFullscreen = true;
+        playing = { frame, button };
+        button.replaceWith(frame);
+        syncAutoplay();
+      });
+      document.getElementById('videosPrev').addEventListener('click', () => show(activeIndex - 1));
+      document.getElementById('videosNext').addEventListener('click', () => show(activeIndex + 1));
+      section.addEventListener('pointerenter', () => { pointerInside = true; syncAutoplay(); });
+      section.addEventListener('pointerleave', () => { pointerInside = false; syncAutoplay(); });
+      section.addEventListener('focusin', () => { focusInside = true; syncAutoplay(); });
+      section.addEventListener('focusout', event => { if (!section.contains(event.relatedTarget)) { focusInside = false; syncAutoplay(); } });
+      document.addEventListener('visibilitychange', syncAutoplay);
+      // Al cambiar de sección se detiene el video, para que no siga sonando oculto.
+      document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => { stopVideo(); syncAutoplay(); }));
+      window.addEventListener('popstate', () => { stopVideo(); syncAutoplay(); });
+      // En pantalla completa el tamaño cambia, pero el carrusel no debe moverse ni cortar el video.
+      window.addEventListener('resize', () => { if (!document.fullscreenElement) { renderDots(); show(activeIndex); } });
+      // Si se entra por otra sección, el ancho recién se conoce al mostrar el Inicio.
+      if ('ResizeObserver' in window) new ResizeObserver(() => { if (!document.fullscreenElement && section.offsetWidth) show(activeIndex); }).observe(section);
+      renderDots(); show(0);
+    })()
 } catch (error) {
   console.error('[Portal PMO] Videos:', error);
 }

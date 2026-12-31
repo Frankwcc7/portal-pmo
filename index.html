@@ -26,7 +26,7 @@
   <link rel="dns-prefetch" href="https://wabi-south-central-us-api.analysis.windows.net">
   <link rel="preload" href="assets/fonts/bariol-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/bariol-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilos.css?v=202612281200">
+  <link rel="stylesheet" href="css/estilos.css?v=202612311140">
   <!-- Acceso temporal de revisión: borrar estas 3 líneas cuando se apruebe el portal -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="css/acceso.css?v=202612281200">
@@ -52,7 +52,6 @@
         <a href="#portafolios" data-page="portafolios">Portafolios</a>
         <a href="#proyectos" data-page="proyectos">Proyectos</a>
         <a href="#gestion-bim" data-page="gestion-bim">Gestión BIM</a>
-        <a href="#videos" data-page="videos">Videos</a>
       </nav>
     </div>
   </header>
@@ -70,7 +69,7 @@
       <h1>Conoce nuestra PMO</h1>
       <div class="intro-copy">
         <p>La Oficina de Gestión de Proyectos (PMO) de ELECTROPERU impulsa una gestión integrada y estratégica de los portafolios, programas y proyectos de la organización, promoviendo la aplicación de metodologías, herramientas y buenas prácticas que contribuyen al cumplimiento de los objetivos institucionales.</p>
-        <p>A través de una visión articulada, fortalecemos la planificación, el seguimiento y el control de las iniciativas, buscando optimizar los recursos, gestionar los riesgos y maximizar la generación de valor para la empresa y el país.</p>
+        <p>A través de una visión articulada, fortalecemos la planificación, el seguimiento y el control de las ideas, buscando optimizar los recursos, gestionar los riesgos y maximizar la generación de valor para la empresa y el país.</p>
       </div>
     </section>
 
@@ -79,15 +78,34 @@
         <div class="pbi-frame">
           <div class="pbi-skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
           <iframe title="Indicadores de la PMO (Power BI)" src="https://app.powerbi.com/view?r=eyJrIjoiZDQ4YmJkYTAtNjU1ZS00ZDE4LWE5ZjEtYTA4NjA2NWRlNTRkIiwidCI6ImY5MzRlNWY3LTAwODgtNGJlZS1hN2RlLWI5ZWNjNWY2OTQxZCIsImMiOjR9" scrolling="no" tabindex="-1"></iframe>
+          <!-- El informe de Power BI dice "Iniciativas"; se muestra "Ideas" encima. Borrar esta línea cuando se cambie en Power BI. -->
+          <span class="pbi-etiqueta-ideas">Ideas</span>
         </div>
       </div>
     </section>
-<section class="content news-section" id="newsCarousel" aria-labelledby="newsTitle">
+
+    <section class="content tour-section" id="recorridoVirtual" aria-labelledby="tourTitle">
+      <div class="tour-card">
+        <div class="tour-copy">
+          <span class="eyebrow tour-eyebrow">Recorrido virtual · Oficina PMO</span>
+          <h2 id="tourTitle">Recorre la Oficina Virtual PMO en 3D</h2>
+          <p>Camina con Electrito o Electrita por la recepción y las cinco salas de la PMO: Estrategia, Comité, Laboratorio de Proyectos, Laboratorio de Innovación y Academia PMO. En cada una te espera una actividad para aprender jugando.</p>
+          <ul class="tour-features" aria-label="Lo que encontrarás">
+            <li>6 ambientes en 3D</li>
+            <li>5 actividades</li>
+          </ul>
+          <a class="tour-button" href="https://oficina-virtual-pmo.vercel.app" target="_blank" rel="noopener">Iniciar recorrido <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        </div>
+        <img class="tour-mascot" src="assets/img/electrito-recorrido.webp" width="239" height="420" loading="lazy" alt="">
+      </div>
+    </section>
+
+    <section class="content news-section" id="newsCarousel" aria-labelledby="newsTitle">
       <div class="news-heading">
         <div>
           <span class="eyebrow">Actualidad · Gerencia de Proyectos</span>
           <h2 id="newsTitle">Noticias y novedades</h2>
-          <p>Avances, iniciativas y conocimiento de la PMO.</p>
+          <p>Avances, ideas y conocimiento de la PMO.</p>
         </div>
         <div class="news-controls" aria-label="Controles del carrusel">
           <button type="button" class="news-control" id="newsPrev" aria-label="Noticia anterior">‹</button>
@@ -191,19 +209,79 @@
       </dialog>
     </section>
 
-    <section class="content tour-section" id="recorridoVirtual" aria-labelledby="tourTitle">
-      <div class="tour-card">
-        <div class="tour-copy">
-          <span class="eyebrow tour-eyebrow">Recorrido virtual · Oficina PMO</span>
-          <h2 id="tourTitle">Recorre la Oficina Virtual PMO en 3D</h2>
-          <p>Camina con Electrito o Electrita por la recepción y las cinco salas de la PMO: Estrategia, Comité, Laboratorio de Proyectos, Laboratorio de Innovación y Academia PMO. En cada una te espera una actividad para aprender jugando.</p>
-          <ul class="tour-features" aria-label="Lo que encontrarás">
-            <li>6 ambientes en 3D</li>
-            <li>5 actividades</li>
-          </ul>
-          <a class="tour-button" href="https://oficina-virtual-pmo.vercel.app" target="_blank" rel="noopener">Iniciar recorrido <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+    <section class="content news-section videos-section" id="videos" aria-labelledby="videosTitle">
+      <div class="news-heading">
+        <div>
+          <span class="eyebrow">Videos · Gerencia de Proyectos</span>
+          <h2 id="videosTitle">Videos</h2>
+          <p>Conoce nuestros proyectos y actividades en video.</p>
         </div>
-        <img class="tour-mascot" src="assets/img/electrito-recorrido.webp" width="239" height="420" loading="lazy" alt="">
+        <div class="news-controls" aria-label="Controles del carrusel de videos">
+          <button type="button" class="news-control" id="videosPrev" aria-label="Video anterior">‹</button>
+          <button type="button" class="news-control" id="videosNext" aria-label="Siguiente video">›</button>
+        </div>
+      </div>
+      <div class="news-viewport" aria-roledescription="carrusel" aria-label="Videos de la Gerencia de Proyectos">
+        <div class="news-track" id="videosTrack">
+          <article class="news-slide video-slide">
+            <button class="video-thumb" type="button" data-video="2_yqVKwhSj8" data-start="0" aria-label="Reproducir: Gestión responsable de residuos en el distrito de Quichuas">
+              <img src="https://i.ytimg.com/vi/2_yqVKwhSj8/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <div class="news-slide-copy">
+              <h3>Gestión responsable de residuos en el distrito de Quichuas</h3>
+            </div>
+          </article>
+          <article class="news-slide video-slide">
+            <button class="video-thumb" type="button" data-video="hMLC6tRFbBs" data-start="0" aria-label="Reproducir: Presentación del Portafolio de Proyectos de ELECTROPERU">
+              <img src="https://i.ytimg.com/vi/hMLC6tRFbBs/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <div class="news-slide-copy">
+              <h3>Presentación del Portafolio de Proyectos de ELECTROPERU</h3>
+            </div>
+          </article>
+          <article class="news-slide video-slide">
+            <button class="video-thumb" type="button" data-video="53RE2z3-ro0" data-start="0" aria-label="Reproducir: Lecciones Aprendidas 2024 de ELECTROPERU">
+              <img src="https://i.ytimg.com/vi/53RE2z3-ro0/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <div class="news-slide-copy">
+              <h3>Lecciones Aprendidas 2024 de ELECTROPERU</h3>
+            </div>
+          </article>
+          <article class="news-slide video-slide">
+            <button class="video-thumb" type="button" data-video="NgBgikrNZFI" data-start="0" aria-label="Reproducir: Kick Off del Proyecto de Intervenciones Prioritarias">
+              <img src="https://i.ytimg.com/vi/NgBgikrNZFI/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <div class="news-slide-copy">
+              <h3>Kick Off del Proyecto de Intervenciones Prioritarias</h3>
+            </div>
+          </article>
+          <article class="news-slide video-slide">
+            <button class="video-thumb" type="button" data-video="ONtZl7CXwWA" data-start="0" aria-label="Reproducir: Firma de contrato">
+              <img src="https://i.ytimg.com/vi/ONtZl7CXwWA/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <div class="news-slide-copy">
+              <h3>Firma de contrato</h3>
+            </div>
+          </article>
+          <article class="news-slide video-slide">
+            <button class="video-thumb" type="button" data-video="ol8QDxVM9IQ" data-start="0" aria-label="Reproducir: Logros en la adopción progresiva de la metodología BIM">
+              <img src="https://i.ytimg.com/vi/ol8QDxVM9IQ/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </button>
+            <div class="news-slide-copy">
+              <h3>Logros en la adopción progresiva de la metodología BIM</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="news-footer">
+        <div class="news-dots" id="videosDots" role="group" aria-label="Seleccionar video"></div>
+        <span class="news-count" id="videosCount"></span>
       </div>
     </section>
 
@@ -247,57 +325,6 @@
           </div>
         </div>
       </div>
-    </section>
-    <section id="videosView" class="portfolio-view" hidden aria-labelledby="videosTitle">
-      <div class="content portfolio-shell">
-        <div class="portfolio-heading">
-          <div class="eyebrow">ELECTROPERU · Gerencia de Proyectos</div>
-          <h1 id="videosTitle">Videos</h1>
-        </div>
-        <div class="video-grid">
-          <article class="video-card">
-            <button class="video-thumb" type="button" data-video="2_yqVKwhSj8" data-start="0" aria-label="Reproducir: Gestión responsable de residuos en el distrito de Quichuas">
-              <img src="https://i.ytimg.com/vi/2_yqVKwhSj8/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            </button>
-            <h2>Gestión responsable de residuos en el distrito de Quichuas</h2>
-          </article>
-          <article class="video-card">
-            <button class="video-thumb" type="button" data-video="hMLC6tRFbBs" data-start="0" aria-label="Reproducir: Presentación del Portafolio de Proyectos de ELECTROPERU">
-              <img src="https://i.ytimg.com/vi/hMLC6tRFbBs/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            </button>
-            <h2>Presentación del Portafolio de Proyectos de ELECTROPERU</h2>
-          </article>
-          <article class="video-card">
-            <button class="video-thumb" type="button" data-video="53RE2z3-ro0" data-start="0" aria-label="Reproducir: Lecciones Aprendidas 2024 de ELECTROPERU">
-              <img src="https://i.ytimg.com/vi/53RE2z3-ro0/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            </button>
-            <h2>Lecciones Aprendidas 2024 de ELECTROPERU</h2>
-          </article>
-          <article class="video-card">
-            <button class="video-thumb" type="button" data-video="NgBgikrNZFI" data-start="0" aria-label="Reproducir: Kick Off del Proyecto de Intervenciones Prioritarias">
-              <img src="https://i.ytimg.com/vi/NgBgikrNZFI/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            </button>
-            <h2>Kick Off del Proyecto de Intervenciones Prioritarias</h2>
-          </article>
-          <article class="video-card">
-            <button class="video-thumb" type="button" data-video="ONtZl7CXwWA" data-start="0" aria-label="Reproducir: Firma de contrato">
-              <img src="https://i.ytimg.com/vi/ONtZl7CXwWA/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            </button>
-            <h2>Firma de contrato</h2>
-          </article>
-          <article class="video-card">
-            <button class="video-thumb" type="button" data-video="ol8QDxVM9IQ" data-start="0" aria-label="Reproducir: Logros en la adopción progresiva de la metodología BIM">
-              <img src="https://i.ytimg.com/vi/ol8QDxVM9IQ/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-              <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            </button>
-            <h2>Logros en la adopción progresiva de la metodología BIM</h2>
-          </article>
-        </div>      </div>
     </section>
     <section id="portfoliosView" class="portfolio-view" hidden aria-labelledby="portfolioTitle">
       <div class="content portfolio-shell">
@@ -703,6 +730,6 @@
 
 
 <button class="back-to-top" id="backToTop" type="button" aria-label="Volver al inicio" title="Volver al inicio">↑</button>
-  <script src="js/app.js?v=202612281200"></script>
+  <script src="js/app.js?v=202612311140"></script>
 </body>
 </html>
